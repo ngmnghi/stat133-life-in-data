@@ -1,0 +1,26 @@
+---
+title: "When did late-night viewing decline?"
+author: Nghi Minh Nguyen
+format: html
+---
+
+## The monthly pattern
+
+What fraction of my recorded YouTube watches happened between 10 p.m. and 5 a.m. Pacific time? Roughly 44% of July 2026 watches fell in that window. The share dropped to about 19% in August and 4% in September. February and October each cover only part of the month.
+
+![Percentage of recorded watches at night, by month from February to October 2026.](figures/monthly-night-share.png)
+
+## How the measure works
+
+The source was a Google Takeout export. I kept viewing records whose titles began with “Watched” and whose expanded details had no named entry. I converted UTC timestamps to Pacific time before assigning the hour and month, so an event just after midnight UTC counted toward the correct local day.
+
+Each watch contributed once to its month's denominator. A watch contributed to the numerator if its local hour was at least 22 or below 5. The unit is a recorded watch event. A five-minute clip and a two-hour video each count once.
+
+The [R function](monthly-summary.R) implements the calculation. To use it on your own compatible Takeout export, install jsonlite, tidyr, dplyr, lubridate, and tibble, then run:
+
+```r
+source("monthly-summary.R")
+monthly_night_share("data/watch-history.json")
+```
+
+A watch record can describe activity on an account. It cannot establish who was watching, whether they paid attention, or how long the video played.
